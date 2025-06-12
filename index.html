@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Copy My Secret Code</title>
+  <style>
+    body {
+      background: #0f0f0f;
+      color: #fff;
+      font-family: monospace;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    button {
+      padding: 15px 25px;
+      font-size: 18px;
+      background: #9400ff;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s ease;
+      box-shadow: 0 0 10px #9400ff;
+    }
+
+    button:hover {
+      background: #b000ff;
+      box-shadow: 0 0 15px #b000ff;
+    }
+
+    #msg {
+      margin-top: 20px;
+      color: #00ff9c;
+      font-size: 16px;
+      visibility: hidden;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Tap to Copy Code</h1>
+  <button onclick="copyCode()">Copy Now</button>
+  <div id="msg">✅ Copied to clipboard!</div>
+
+  <script>
+    function copyCode() {
+      const code = "ada2@3242ac3";
+      navigator.clipboard.writeText(code).then(() => {
+        document.getElementById("msg").style.visibility = "visible";
+        setTimeout(() => {
+          document.getElementById("msg").style.visibility = "hidden";
+        }, 2000);
+      });
+    }
+  </script>
+
+</body>
+</html>
